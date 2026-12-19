@@ -2,7 +2,8 @@ import { packagesCollection, type Package } from "./packages.model.ts";
 
 const loadAllPackages = async(): Promise<Package[]> => {
   const cursor = packagesCollection.find();
-  return cursor.toArray();
+  const results = await cursor.toArray();
+  return results;
 
 }
 
