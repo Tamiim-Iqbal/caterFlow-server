@@ -4,41 +4,34 @@ import { db } from "../config/db.ts";
 export type FoodCategory =
   | "appetizer"
   | "main_course"
+  | "side_dish"
   | "dessert"
-  | "beverage"
-  | "other";
+  | "beverage";
 
-export type PackageVisibility = "published" | "hidden";
-
-// Menu items are embedded inside the package
 export interface MenuItem {
   name: string;
   description: string;
-  image?: string;
   foodCategory: FoodCategory;
 }
 
 export interface Package {
   _id: ObjectId;
-  managerId: string;
   name: string;
+  shortDescription: string;
   description: string;
-  categoryId: string;
-  images: string[];
+  image: string;
+  category: string;
   pricePerPerson: number;
   minGuests: number;
   additionalInfo?: string;
   menuItems: MenuItem[];
-  visibility: PackageVisibility;
-  isDeleted: boolean;
-  bookingCount: number;
+  businessName: string;
+  managerName: string;
+  managerEmail: string;
+  orderCount: number;
+  approvalStatus: string;
   createdAt: string;
   updatedAt: string;
 }
-
-export type CreatePackage = Omit<
-  Package,
-  "_id" | "createdAt" | "updatedAt" | "bookingCount"
->;
 
 export const packagesCollection = db.collection<Package>("packages");
