@@ -1,21 +1,42 @@
-import { MongoClient } from 'mongodb';
-import 'dotenv/config';
+import { MongoClient } from "mongodb";
+import "dotenv/config";
 
-const client = new MongoClient(process.env.MONGODB_URI as string);
+const uri = process.env.MONGODB_URI;
 
-export async function connectToMongoDB() {
-  try {
-    await client.connect();
-    console.log("You successfully connected to MongoDB!");
-    return client;
-  } catch (err) {
-    console.dir(err);
-  }
+if (!uri) {
+  throw new Error("MONGODB_URI is not defined");
 }
 
-export const db = client.db('caterFlow');
+const client = new MongoClient(uri);
 
-// Call this only when your application terminates
+let isConnected = false;
+let connectionPromise: Promise<MongoClient> | null = null;
+
+export async function connectToMongoDB() {
+  if (isConnected) {
+    return client;
+  }
+
+  if (!connectionPromise) {
+    connectionPromise = client.connect()
+      .then((connectedClient) => {
+        isConnected = true;
+        console.log("Successfully connected to MongoDB!");
+        return connectedClient;
+      })
+      .catch((error) => {
+        connectionPromise = null;
+        throw error;
+      });
+  }
+
+  return connectionPromise;
+}
+
+export const db = client.db("caterFlow");
+
 export async function disconnectFromMongoDB() {
   await client.close();
+  isConnected = false;
+  connectionPromise = null;
 }

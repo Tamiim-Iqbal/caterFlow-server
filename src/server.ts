@@ -1,6 +1,10 @@
-import app from './app.ts';
-import { connectToMongoDB } from './modules/config/db.ts';
+import app from "./app.ts";
+import { connectToMongoDB } from "./modules/config/db.ts";
 
-app.listen(8000, () => {
-  connectToMongoDB()
+const PORT = 8000;
+
+connectToMongoDB().then(() => {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
 });
