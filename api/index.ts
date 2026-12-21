@@ -8,6 +8,7 @@ export default async function handler(
 ) {
   try {
     await connectToMongoDB();
+    console.log("Incoming URL:", req.url);
     return app(req, res);
   } catch (error) {
     console.error("Database connection error:", error);
