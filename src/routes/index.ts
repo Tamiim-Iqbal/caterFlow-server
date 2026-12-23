@@ -1,3 +1,4 @@
+import { bookingsRouter } from "../modules/bookings/bookings.route.ts";
 import { Router } from "express";
 import { availabilityRouter } from "../modules/availability/availability.route.ts";
 import { packagesRouter } from "../modules/packages/packages.routes.ts";
@@ -12,5 +13,7 @@ router.use('/packages', packagesRouter);
 router.use('/payments', paymentsRouter);
 router.use("/categories", categoriesRouter);
 router.use("/testimonials", testimonialsRouter);
+
+router.use("/bookings", bookingsRouter);
 
 export default router;

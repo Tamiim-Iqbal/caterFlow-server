@@ -3,5 +3,5 @@ import categoryController from "./categories.controller.ts";
 
 export const categoriesRouter = Router();
 
-// GET /categories/popular (Frontend: Home Page)
+categoriesRouter.get("/", categoryController.getAllCategories);
 categoriesRouter.get("/popular", categoryController.getPopularCategories);
