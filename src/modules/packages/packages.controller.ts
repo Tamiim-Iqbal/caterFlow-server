@@ -4,7 +4,7 @@ import packageService from "./packages.service.ts";
 
 // GET /api/v1/packages (Frontend : Catering Packages Page)
 const getAllPackages = async(req: Request, res: Response) => {
-    const packages = await packageService.loadAllPackages(String(req.query.search ?? ""));
+    const packages = await packageService.loadAllPackages(req.query);
     res.send({
         data: packages
     })
