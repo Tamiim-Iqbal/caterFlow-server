@@ -15,6 +15,10 @@ export interface Payment {
   bookingId: string;
   customerId: string;
   managerId: string;
+  customerName?: string;
+  packageName?: string;
+  attempt?: number;
+  paymentIntent?: string;
   amount: number;
   currency: "BDT" | "USD";
   paymentMethod: PaymentMethod;
