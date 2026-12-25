@@ -32,8 +32,8 @@ bookingsRouter.post("/", requireAuth("customer"), async (req, res) => {
   const phone = String(profile?.phone ?? "").trim();
   if (!/^(\+?88)?01[3-9]\d{8}$/.test(phone)) throw new HttpError(400, "Add a valid phone number in your profile first");
   const eventDate = String(body.eventDate ?? "");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate) || eventDate <= today())
-    throw new HttpError(400, "Choose a future event date");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(eventDate) || eventDate < today())
+    throw new HttpError(400, "Choose today or a future date");
   const guests = Number(body.guests);
   if (!Number.isInteger(guests) || guests < pkg.minGuests || guests > 10000)
     throw new HttpError(400, `Guests must be at least ${pkg.minGuests}`);
